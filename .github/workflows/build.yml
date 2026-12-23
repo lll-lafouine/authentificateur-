@@ -29,7 +29,7 @@ jobs:
             libffi-dev libssl-dev
 
       - name: Installer Buildozer
-        run: pip install "buildozer==1.5.0" "cython<3" virtualenv
+        run: pip install "buildozer==34.0.0" "cython<3" virtualenv
 
       -name :Installler Buildozer
       run: pip install buildozer "cython<3" virtualenv
@@ -42,7 +42,7 @@ jobs:
           SDK="$HOME/.buildozer/android/platform/android-sdk"
           SDKM=$(find "$SDK" -name sdkmanager -type f | head -n 1)
           echos "sdkmanager : $SDKM"
-          yes | "$SDKM" --sdk_root="$SDK" "build-tools;34.0.0"
+          yes | "$SDKM" --sdk_root="$SDK" "build-tools;34.0.0" "platforms;android-34"
           ls "$SDK/build-tools"
 
       - name: Construire l'APK
