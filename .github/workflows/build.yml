@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -30,6 +30,20 @@ jobs:
 
       - name: Installer Buildozer
         run: pip install buildozer "cython<3" virtualenv
+
+      -name :Installler Buildozer
+      run: pip install buildozer "cython<3" virtualenv
+
+      -name: Passage 1 (teecharge le SDK et le NDK, l'echec sur aidl est attendu)
+        run: pip install -v android debug || true
+
+        -name: Installer des build-tools stables (corrige l'erreur aidl)
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          SDKM=$(find "$SDK" -name sdkmanager -type f | head -n 1)
+          echos "sdkmanager : $SDKM"
+          yes | "$SDKM" --sdk_root="$SDK" "build-tools;34.0.0"
+          ls "$SDK/build-tools"
 
       - name: Construire l'APK
         run: buildozer -v android debug
