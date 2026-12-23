@@ -29,7 +29,7 @@ jobs:
             libffi-dev libssl-dev
 
       - name: Installer Buildozer
-        run: pip install buildozer "cython<3" virtualenv
+        run: pip install "buildozer==1.5.0" "cython<3" virtualenv
 
       - name: Construire l'APK
         run: buildozer -v android debug
